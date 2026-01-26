@@ -45448,7 +45448,7 @@ q=s.z
 return A.ao(p,A.dE(A.b([A.aCd(40,q),new A.dv(1,p),A.iH(!1,!0,A.jy(B.IF,q,p,30),p,!0,p,p,p,p,p,p,p,s.r,p,p,p)],t.p),B.x,B.r,B.v),B.l,p,p,p,p,p,p,p,B.Io,p,p,r.a.a)}else return s.atL(a)},
 $S:79}
 A.afX.prototype={
-$0(){A.aCQ("assets/KR-Resume.pdf")},
+$0(){A.aCQ("assets/assets/KR-Resume.pdf")},
 $S:0}
 A.afV.prototype={
 $0(){this.a.Q.$1(this.b[this.c].b)},
