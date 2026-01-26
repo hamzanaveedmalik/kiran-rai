@@ -1,4 +1,6 @@
 {
+  "buildCommand": "echo 'Skipping build - using pre-built files'",
+  "outputDirectory": "build/web",
   "github": {
     "silent": true
   },
