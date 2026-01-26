@@ -1,5 +1,7 @@
 {
-  "buildCommand": "echo 'Skipping build - using pre-built files'",
+  "buildCommand": null,
+  "installCommand": null,
+  "framework": null,
   "outputDirectory": "build/web",
   "github": {
     "silent": true

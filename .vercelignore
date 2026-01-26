@@ -1,5 +1,6 @@
-# Build output
+# Build output (but allow build/web for deployment)
 build/
+!build/web/
 .dart_tool/
 
 # Flutter/Dart related
