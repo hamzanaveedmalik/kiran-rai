@@ -80,29 +80,54 @@ class _LogoTickerState extends State<LogoTicker> with SingleTickerProviderStateM
               final bool isSvg = logoPath.endsWith('.svg');
               final bool isAthlon = logoPath == ImagePath.ATHLON_SPORTS;
               final bool isGQ = logoPath == ImagePath.GQ;
-              final double sizeMultiplier = (isAthlon || isGQ) ? 2.0 : 1.0;
+              final bool isMailOnline = logoPath == ImagePath.MAILONLINE;
+              final double sizeMultiplier = (isAthlon || isGQ || isMailOnline) ? 2.0 : 1.0;
               
               return Container(
                 height: widget.height,
                 padding: EdgeInsets.symmetric(horizontal: widget.spacing / 2),
                 child: Center(
-                  child: isSvg
-                      ? SvgPicture.asset(
-                          logoPath,
+                  child: Builder(
+                    builder: (context) {
+                      try {
+                        return isSvg
+                            ? SvgPicture.asset(
+                                logoPath,
+                                height: widget.height * 0.7 * sizeMultiplier,
+                                width: widget.height * 1.5 * sizeMultiplier,
+                                fit: BoxFit.contain,
+                                placeholderBuilder: (context) => Container(
+                                  height: widget.height * 0.7 * sizeMultiplier,
+                                  width: widget.height * 1.5 * sizeMultiplier,
+                                  color: Colors.grey[200],
+                                ),
+                              )
+                            : Image.asset(
+                                logoPath,
+                                height: widget.height * 0.7 * sizeMultiplier,
+                                width: widget.height * 1.5 * sizeMultiplier,
+                                fit: BoxFit.contain,
+                                errorBuilder: (context, error, stackTrace) {
+                                  print('Error loading image: $logoPath - $error');
+                                  return Container(
+                                    height: widget.height * 0.7 * sizeMultiplier,
+                                    width: widget.height * 1.5 * sizeMultiplier,
+                                    color: Colors.grey[200],
+                                    child: Icon(Icons.broken_image, color: Colors.grey[400]),
+                                  );
+                                },
+                              );
+                      } catch (e) {
+                        print('Error loading logo: $logoPath - $e');
+                        return Container(
                           height: widget.height * 0.7 * sizeMultiplier,
-                          width: widget.height * 1.5 * sizeMultiplier, // Make logos wider relative to height
-                          placeholderBuilder: (context) => Container(
-                            height: widget.height * 0.7 * sizeMultiplier,
-                            width: widget.height * 1.5 * sizeMultiplier,
-                            color: Colors.grey[200],
-                          ),
-                        )
-                      : Image.asset(
-                          logoPath,
-                          height: widget.height * 0.7 * sizeMultiplier,
-                          width: widget.height * 1.5 * sizeMultiplier, // Make logos wider relative to height
-                          fit: BoxFit.contain,
-                        ),
+                          width: widget.height * 1.5 * sizeMultiplier,
+                          color: Colors.grey[200],
+                          child: Icon(Icons.broken_image, color: Colors.grey[400]),
+                        );
+                      }
+                    },
+                  ),
                 ),
               );
             }),

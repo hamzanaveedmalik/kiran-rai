@@ -11,6 +11,7 @@ import 'package:aerium/presentation/widgets/custom_spacer.dart';
 import 'package:aerium/presentation/widgets/page_wrapper.dart';
 import 'package:aerium/presentation/widgets/photo_grid.dart';
 import 'package:aerium/presentation/widgets/spaces.dart';
+import 'package:aerium/presentation/widgets/keyboard_scroll_handler.dart';
 import 'package:aerium/values/values.dart';
 import 'package:flutter/material.dart';
 import 'package:visibility_detector/visibility_detector.dart';
@@ -31,6 +32,7 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
   late AnimationController _contactController;
   late AnimationController _quoteController;
   late AnimationController _photosController;
+  ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -67,6 +69,7 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
     _contactController.dispose();
     _quoteController.dispose();
     _photosController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -133,12 +136,15 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
       onLoadingAnimationDone: () {
         _controller.forward();
       },
-      child: ListView(
-        padding: EdgeInsets.zero,
-        physics: const BouncingScrollPhysics(
-          parent: AlwaysScrollableScrollPhysics(),
-        ),
-        children: [
+      child: KeyboardScrollHandler(
+        scrollController: _scrollController,
+        child: ListView(
+          padding: EdgeInsets.zero,
+          controller: _scrollController,
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
+          children: [
           Padding(
             padding: padding,
             child: ContentArea(
@@ -165,6 +171,7 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
                       width: contentAreaWidth,
                       section: StringConst.ABOUT_DEV_STORY.toUpperCase(),
                       title: StringConst.ABOUT_DEV_STORY_TITLE,
+                      hideSectionLineOnMobile: true,
                       body: Column(
                         children: [
                           AnimatedPositionedText(
@@ -344,6 +351,7 @@ class _AboutPageState extends State<AboutPage> with TickerProviderStateMixin {
           // SlidingBanner(),
           AnimatedFooter()
         ],
+        ),
       ),
     );
   }

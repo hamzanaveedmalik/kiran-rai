@@ -20,6 +20,8 @@ class ContentBuilder extends StatelessWidget {
     this.titleStyle,
     this.heading,
     this.footer,
+    this.hideSectionLine = false,
+    this.hideSectionLineOnMobile = false,
   }) : super(key: key);
 
   final double width;
@@ -33,6 +35,8 @@ class ContentBuilder extends StatelessWidget {
   final Widget? heading;
   final Widget body;
   final Widget? footer;
+  final bool hideSectionLine;
+  final bool hideSectionLineOnMobile;
 
   @override
   Widget build(BuildContext context) {
@@ -62,6 +66,7 @@ class ContentBuilder extends StatelessWidget {
           double screenWidth = sizingInformation.screenSize.width;
 
           if (screenWidth <= RefinedBreakpoints().tabletNormal) {
+            final bool shouldHideLine = hideSectionLine || hideSectionLineOnMobile;
             return Container(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,12 +78,14 @@ class ContentBuilder extends StatelessWidget {
                         controller: controller,
                         text: number,
                         textStyle: numberStyle ?? defaultNumberStyle,
+                        boxColor: shouldHideLine ? Colors.transparent : AppColors.black,
                       ),
                       SpaceW8(),
                       AnimatedTextSlideBoxTransition(
                         controller: controller,
                         text: section,
                         textStyle: sectionStyle ?? defaultSectionStyle,
+                        boxColor: shouldHideLine ? Colors.transparent : AppColors.black,
                       ),
                     ],
                   ),
@@ -108,6 +115,7 @@ class ContentBuilder extends StatelessWidget {
                         controller: controller,
                         text: number,
                         textStyle: numberStyle ?? defaultNumberStyle,
+                        boxColor: hideSectionLine ? Colors.transparent : AppColors.black,
                       ),
                       SpaceW16(),
                       Expanded(
@@ -115,6 +123,7 @@ class ContentBuilder extends StatelessWidget {
                         controller: controller,
                         text: section,
                         textStyle: sectionStyle ?? defaultSectionStyle,
+                        boxColor: hideSectionLine ? Colors.transparent : AppColors.black,
                       ),
                       ),
                     ],

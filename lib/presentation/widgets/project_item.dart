@@ -405,17 +405,23 @@ class _ProjectItemLgState extends State<ProjectItemLg>
               ),
             ),
             Positioned(
-              right: 0,
+              right: widget.imageUrl == ImagePath.YAHOO_NEWS_COVER 
+                  ? assignWidth(context, 0.15)
+                  : 0,
               child: Transform(
                 origin: Offset(_animation.value, 0),
                 transform: Matrix4.identity()
                   ..setEntry(3, 2, 0.0095)
-                  ..rotateY(0.075),
+                  ..rotateY(widget.imageUrl == ImagePath.YAHOO_NEWS_COVER ? 0.0 : 0.075),
                 child: Image.asset(
                   widget.imageUrl,
-                  width: imageWidth,
-                  height: containerHeight,
-                  fit: BoxFit.cover,
+                  width: widget.imageUrl == ImagePath.YAHOO_NEWS_COVER 
+                      ? imageWidth * 0.2 
+                      : imageWidth,
+                  height: widget.imageUrl == ImagePath.YAHOO_NEWS_COVER 
+                      ? containerHeight * 0.2
+                      : containerHeight,
+                  fit: BoxFit.contain,
                 ),
               ),
             ),
@@ -586,16 +592,24 @@ class _ProjectItemSmState extends State<ProjectItemSm>
                     ),
                   ),
                   Positioned(
-                    right: 0,
+                    right: widget.imageUrl == ImagePath.YAHOO_NEWS_COVER 
+                        ? assignWidth(context, 0.15)
+                        : 0,
                     child: Transform(
                       transform: Matrix4.identity()
                         ..setEntry(3, 2, 0.0095)
-                        ..rotateY(0.085),
+                        ..rotateY(widget.imageUrl == ImagePath.YAHOO_NEWS_COVER ? 0.0 : 0.085),
                       child: Image.asset(
                         widget.imageUrl,
-                        width: widthOfProjectImageCover,
-                        height: heightOfProjectImageCover,
-                        fit: BoxFit.cover,
+                        width: widget.imageUrl == ImagePath.YAHOO_NEWS_COVER 
+                            ? widthOfProjectImageCover * 0.2 
+                            : widthOfProjectImageCover,
+                        height: widget.imageUrl == ImagePath.YAHOO_NEWS_COVER 
+                            ? heightOfProjectImageCover * 0.2 
+                            : heightOfProjectImageCover,
+                        fit: widget.imageUrl == ImagePath.YAHOO_NEWS_COVER 
+                            ? BoxFit.contain 
+                            : BoxFit.cover,
                       ),
                     ),
                   ),

@@ -181,10 +181,14 @@ class Data {
     ImagePath.ASSOCIATED_PRESS,
     ImagePath.ATHLON_SPORTS,
     ImagePath.DAILY_EXPRESS,
+    ImagePath.DAILY_MIRROR,
     ImagePath.GQ,
     ImagePath.KHALEEJ_TIMES,
+    ImagePath.MAILONLINE,
     ImagePath.SPORTS_ILLUSTRATED,
+    ImagePath.THESUN,
     ImagePath.TIME_MAGAZINE,
+    ImagePath.YAHOO_NEWS,
   ];
 
   static List<SocialData> socialData2 = [
@@ -213,6 +217,7 @@ class Data {
   static List<ProjectItemData> recentWorks = [
     Projects.DISNEY_PLUS,
     Projects.FLUTTER_CATALOG,
+    Projects.YAHOO_NEWS,
     Projects.DROP,
     Projects.ROAM,
     Projects.LOGIN_CATALOG,
@@ -223,6 +228,7 @@ class Data {
   static List<ProjectItemData> projects = [
     Projects.DISNEY_PLUS,
     Projects.FLUTTER_CATALOG,
+    Projects.YAHOO_NEWS,
     Projects.DROP,
     Projects.ROAM,
     Projects.LOGIN_CATALOG,
@@ -429,7 +435,7 @@ class Projects {
     technologyUsed: StringConst.JETPACK_COMPOSE,
     gitHubUrl: StringConst.DISNEY_PLUS_GITHUB_URL,
     playStoreUrl: StringConst.DISNEY_PLUS_PLAYSTORE_URL,
-    webUrl: "https://www.google.com",
+    webUrl: "https://www.forbes.com/sites/zengernews/2024/03/01/pakistani-leader-imran-khan-offers-a-new-vision-of-his-country/",
   );
   static ProjectItemData FLUTTER_CATALOG = ProjectItemData(
     title: StringConst.FLUTTER_CATALOG,
@@ -455,7 +461,28 @@ class Projects {
     technologyUsed: StringConst.FLUTTER,
     gitHubUrl: StringConst.FLUTTER_CATALOG_GITHUB_URL,
     playStoreUrl: StringConst.FLUTTER_CATALOG_PLAYSTORE_URL,
-    webUrl: "https://www.google.com",
+    webUrl: "https://gq.co.za/grooming/face/2024-08-05-grooming-like-a-pro-ice-facials-watermelon-and-coconut-water-for-radiant-skin-and-beard-care/",
+  );
+  static ProjectItemData YAHOO_NEWS = ProjectItemData(
+    title: StringConst.YAHOO_NEWS,
+    subtitle: StringConst.YAHOO_NEWS_SUBTITLE,
+    platform: StringConst.YAHOO_NEWS_PLATFORM,
+    primaryColor: AppColors.flutter_catalog,
+    image: ImagePath.YAHOO_NEWS_COVER,
+    coverUrl: ImagePath.YAHOO_NEWS_COVER,
+    navSelectedTitleColor: AppColors.flutterCatalogSelectedNavTitle,
+    appLogoColor: AppColors.flutterCatalogAppLogo,
+    projectAssets: [
+      ImagePath.YAHOO_NEWS_SCREENS,
+    ],
+    category: StringConst.YAHOO_NEWS_CATEGORY,
+    portfolioDescription: StringConst.YAHOO_NEWS_DETAIL,
+    isPublic: true,
+    isOnPlayStore: false,
+    technologyUsed: "",
+    gitHubUrl: StringConst.YAHOO_NEWS_GITHUB_URL,
+    playStoreUrl: "",
+    webUrl: StringConst.YAHOO_NEWS_WEB_URL,
   );
   static ProjectItemData DROP = ProjectItemData(
     title: StringConst.DROP,
@@ -484,7 +511,7 @@ class Projects {
     technologyUsed: StringConst.FLUTTER,
     gitHubUrl: StringConst.DROP_GITHUB_URL,
     playStoreUrl: StringConst.DROP_PLAYSTORE_URL,
-    webUrl: "https://www.google.com",
+    webUrl: "https://athlonsports.com/author/kiran-rai",
   );
   static ProjectItemData ROAM = ProjectItemData(
     title: StringConst.ROAM,
@@ -515,7 +542,7 @@ class Projects {
     technologyUsed: StringConst.FLUTTER,
     gitHubUrl: StringConst.ROAM_GITHUB_URL,
     playStoreUrl: StringConst.ROAM_PLAYSTORE_URL,
-    webUrl: "https://www.google.com",
+    webUrl: "https://www.si.com/onsi/cricket/authors/kiran-r",
   );
   static ProjectItemData LOGIN_CATALOG = ProjectItemData(
     title: StringConst.LOGIN_CATALOG,
@@ -541,7 +568,7 @@ class Projects {
     technologyUsed: StringConst.FLUTTER,
     gitHubUrl: StringConst.LOGIN_CATALOG_GITHUB_URL,
     playStoreUrl: StringConst.LOGIN_CATALOG_PLAYSTORE_URL,
-    webUrl: "https://www.google.com",
+    webUrl: "https://www.mirror.co.uk/3am/celebrity-news/katie-price-asked-younger-mans-24957442.amp",
   );
   static ProjectItemData FOODY_BITE = ProjectItemData(
     title: StringConst.FOODY_BITE,
@@ -568,7 +595,7 @@ class Projects {
     technologyUsed: StringConst.FLUTTER,
     gitHubUrl: StringConst.FOODY_BITE_GITHUB_URL,
     playStoreUrl: StringConst.FOODY_BITE_PLAYSTORE_URL,
-    webUrl: "https://www.google.com",
+    webUrl: "https://www.dailymail.co.uk/news/article-5281019/amp/Violent-row-packed-Tube-train-caught-camera.html",
   );
   static ProjectItemData NIMBUS = ProjectItemData(
     title: StringConst.NIMBUS,
@@ -590,7 +617,7 @@ class Projects {
     isLive: true,
     technologyUsed: StringConst.FLUTTER,
     gitHubUrl: StringConst.NIMBUS_GITHUB_URL,
-    webUrl: "https://www.google.com",
+    webUrl: "https://apnews.com/press-release/newswire/asia-bbe053feab53edaaec4335ba2fb1bf6c",
   );
   static ProjectItemData OTP_TEXT_FIELD = ProjectItemData(
     title: StringConst.OTP_TEXT_FIELD,
@@ -608,7 +635,7 @@ class Projects {
     isLive: true,
     technologyUsed: StringConst.FLUTTER,
     gitHubUrl: StringConst.OTP_TEXT_FIELD_GITHUB_URL,
-    webUrl: "https://www.google.com",
+    webUrl: "https://www.khaleejtimes.com/entertainment/ar-rahman-tops-list-of-300-most-influential-figures-in-south-asia?amp=1",
   );
   static ProjectItemData AERIUM = ProjectItemData(
     title: StringConst.AERIUM,
@@ -630,7 +657,7 @@ class Projects {
     isLive: true,
     technologyUsed: StringConst.FLUTTER,
     gitHubUrl: StringConst.AERIUM_GITHUB_URL,
-    webUrl: "https://www.google.com",
+    webUrl: "https://www.express.co.uk/journalist/123229/Kiran-Rai",
   );
   static ProjectItemData AERIUM_V2 = ProjectItemData(
     title: StringConst.AERIUM_V2,
@@ -652,7 +679,7 @@ class Projects {
     isLive: true,
     technologyUsed: StringConst.FLUTTER,
     gitHubUrl: StringConst.AERIUM_V2_GITHUB_URL,
-    webUrl: "https://www.google.com",
+    webUrl: "https://timesofindia.indiatimes.com/entertainment/telugu/movies/news/adivi-sesh-makes-it-to-kiran-rais-list-of-400-most-influential-south-asians-in-2020/amp_articleshow/79016154.cms",
   );
   static ProjectItemData OUTFITR = ProjectItemData(
     title: StringConst.OUTFITR,

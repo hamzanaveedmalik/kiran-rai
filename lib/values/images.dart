@@ -45,10 +45,14 @@ class ImagePath {
   static const String ASSOCIATED_PRESS = "$tickerLogoDir/associated-press.svg";
   static const String ATHLON_SPORTS = "$tickerLogoDir/athlon.png";
   static const String DAILY_EXPRESS = "$tickerLogoDir/daily-express.svg";
+  static const String DAILY_MIRROR = "$tickerLogoDir/daily-mirror.png";
   static const String GQ = "$tickerLogoDir/gq.svg";
   static const String KHALEEJ_TIMES = "$tickerLogoDir/khaleej-times.svg";
+  static const String MAILONLINE = "$tickerLogoDir/mailonline.png";
   static const String SPORTS_ILLUSTRATED = "$tickerLogoDir/sports-illustrated.svg";
+  static const String THESUN = "$tickerLogoDir/thesun.svg";
   static const String TIME_MAGAZINE = "$tickerLogoDir/time-magazine.svg";
+  static const String YAHOO_NEWS = "$tickerLogoDir/yahoo-news-logo.png";
   
 
   // Certifications
@@ -156,6 +160,12 @@ class ImagePath {
       "$projectsDir/flutter_catalog/flutter_catalog_cover.png";
   static const String FLUTTER_CATALOG_SCREENS =
       "$projectsDir/flutter_catalog/screens.png";
+
+  // Yahoo News
+  static const String YAHOO_NEWS_COVER =
+      "$tickerLogoDir/yahoo-news-logo.png";
+  static const String YAHOO_NEWS_SCREENS =
+      "$tickerLogoDir/yahoo-news-logo.png";
 
   static const String FLUTTER_CATALOG_1 =
       "$projectsDir/flutter_catalog/typography.png";

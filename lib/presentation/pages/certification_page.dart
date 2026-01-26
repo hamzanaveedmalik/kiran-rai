@@ -6,6 +6,7 @@ import 'package:aerium/presentation/widgets/certification_card.dart';
 import 'package:aerium/presentation/widgets/content_area.dart';
 import 'package:aerium/presentation/widgets/custom_spacer.dart';
 import 'package:aerium/presentation/widgets/page_wrapper.dart';
+import 'package:aerium/presentation/widgets/keyboard_scroll_handler.dart';
 import 'package:aerium/values/values.dart';
 import 'package:flutter/material.dart';
 import 'package:visibility_detector/visibility_detector.dart';
@@ -22,6 +23,7 @@ class _CertificationPageState extends State<CertificationPage>
     with TickerProviderStateMixin {
   late AnimationController _certificationsController;
   late AnimationController _headingTextController;
+  ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -41,6 +43,7 @@ class _CertificationPageState extends State<CertificationPage>
   void dispose() {
     _headingTextController.dispose();
     _certificationsController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -79,12 +82,15 @@ class _CertificationPageState extends State<CertificationPage>
       onLoadingAnimationDone: () {
         _headingTextController.forward();
       },
-      child: ListView(
-        padding: EdgeInsets.zero,
-        physics: const BouncingScrollPhysics(
-          parent: AlwaysScrollableScrollPhysics(),
-        ),
-        children: [
+      child: KeyboardScrollHandler(
+        scrollController: _scrollController,
+        child: ListView(
+          padding: EdgeInsets.zero,
+          controller: _scrollController,
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
+          children: [
           PageHeader(
             headingText: StringConst.CERTIFICATIONS,
             headingTextController: _headingTextController,
@@ -122,6 +128,7 @@ class _CertificationPageState extends State<CertificationPage>
           CustomSpacer(heightFactor: 0.15),
           SimpleFooter(),
         ],
+        ),
       ),
     );
   }

@@ -14,6 +14,7 @@ import 'package:aerium/presentation/widgets/spaces.dart';
 import 'package:aerium/presentation/widgets/stats_bar.dart';
 import 'package:aerium/presentation/widgets/logo_ticker_bar.dart';
 import 'package:aerium/presentation/widgets/youtube_section.dart';
+import 'package:aerium/presentation/widgets/keyboard_scroll_handler.dart';
 import 'package:flutter/material.dart';
 import 'package:aerium/values/values.dart';
 import 'package:responsive_builder/responsive_builder.dart';
@@ -119,13 +120,15 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
           _slideTextController.forward();
         },
       ),
-      child: ListView(
-        padding: EdgeInsets.zero,
-        controller: _scrollController,
-        physics: const BouncingScrollPhysics(
-          parent: AlwaysScrollableScrollPhysics(),
-        ),
-        children: [
+      child: KeyboardScrollHandler(
+        scrollController: _scrollController,
+        child: ListView(
+          padding: EdgeInsets.zero,
+          controller: _scrollController,
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
+          children: [
           
           HomePageHeader(
             controller: _slideTextController,
@@ -157,6 +160,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                       fontSize: responsiveSize(context, 30, 48, md: 40, sm: 36),
                       height: 2.0,
                     ),
+                    boxColor: Colors.transparent,
                   ),
                   SpaceH16(),
                   AnimatedPositionedText(
@@ -274,6 +278,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
           CustomSpacer(heightFactor: 0.15),
           AnimatedFooter(),
         ],
+        ),
       ),
     );
   }

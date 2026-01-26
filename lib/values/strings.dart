@@ -315,7 +315,7 @@ class StringConst {
   static const String ROAM_PLAYSTORE_URL =
       "https://play.google.com/store/apps/details?id=com.davidcobbina.roam";
 
-  static const String LOGIN_CATALOG = "Time";
+  static const String LOGIN_CATALOG = "Daily Mirror";
   static const String LOGIN_CATALOG_PLATFORM = "Android / IOS.";
   static const String LOGIN_CATALOG_CATEGORY = "British daily national newspaper";
   static const String LOGIN_CATALOG_SUBTITLE =
@@ -327,7 +327,7 @@ class StringConst {
   static const String LOGIN_CATALOG_GITHUB_URL =
       "https://github.com/david-legend/login_catalog";
 
-  static const String FOODY_BITE = "Daily Express";
+  static const String FOODY_BITE = "Daily Mail";
   static const String FOODY_BITE_PLATFORM = "Android / IOS.";
   static const String FOODY_BITE_CATEGORY = "British national newspaper";
   static const String FOODY_BITE_DESIGNER = "Yagnesh P.";
@@ -374,7 +374,7 @@ class StringConst {
   static const String FLUTTER_CATALOG_GITHUB_URL =
       "https://github.com/david-legend/flutter_catalog";
 
-  static const String AERIUM = "Mail Online";
+  static const String AERIUM = "Daily Express";
   static const String AERIUM_PLATFORM = "Web.";
   static const String AERIUM_CATEGORY = "News Agency";
   static const String AERIUM_DESIGNER = "Pavel G.";
@@ -408,6 +408,17 @@ class StringConst {
   static const String OUTFITR_GITHUB_URL =
       "https://github.com/david-legend/david-legend.github.io";
   static const String OUTFITR_WEB_URL = "https://davidcobbina.com/#/";
+
+
+  static const String YAHOO_NEWS = "Yahoo News";
+  static const String YAHOO_NEWS_PLATFORM = "Web.";
+  static const String YAHOO_NEWS_CATEGORY = "News";
+  static const String YAHOO_NEWS_SUBTITLE =
+      "Yahoo News is a news website that provides news and information.";
+  static const String YAHOO_NEWS_DETAIL =
+      "Yahoo News is a news website that provides news and information.";
+  static const String YAHOO_NEWS_GITHUB_URL = "";
+  static const String YAHOO_NEWS_WEB_URL = "https://sports.yahoo.com/articles/kylian-mbapp-faces-emotional-return-190111556.html";
 
   //Noteworthy Projects
   static const String PROGRAMMING_FOR_DATA_SCIENCE =

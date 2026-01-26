@@ -9,6 +9,7 @@ import 'package:aerium/presentation/widgets/aerium_text_form_field.dart';
 import 'package:aerium/presentation/widgets/content_area.dart';
 import 'package:aerium/presentation/widgets/custom_spacer.dart';
 import 'package:aerium/presentation/widgets/page_wrapper.dart';
+import 'package:aerium/presentation/widgets/keyboard_scroll_handler.dart';
 import 'package:aerium/presentation/widgets/spaces.dart';
 import 'package:aerium/values/values.dart';
 import 'package:flutter/material.dart';
@@ -29,6 +30,7 @@ class _ContactPageState extends State<ContactPage>
   late AnimationController _controller;
   late Animation<Offset> _slideAnimation;
   late EmailBloc emailBloc;
+  ScrollController _scrollController = ScrollController();
   bool isSendingEmail = false;
   bool isBodyVisible = false;
   bool _nameFilled = false;
@@ -64,6 +66,7 @@ class _ContactPageState extends State<ContactPage>
   @override
   void dispose() {
     _controller.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -188,12 +191,15 @@ class _ContactPageState extends State<ContactPage>
             onLoadingAnimationDone: () {
               _controller.forward();
             },
-            child: ListView(
-              padding: EdgeInsets.zero,
-              physics: const BouncingScrollPhysics(
-                parent: AlwaysScrollableScrollPhysics(),
-              ),
-              children: [
+            child: KeyboardScrollHandler(
+              scrollController: _scrollController,
+              child: ListView(
+                padding: EdgeInsets.zero,
+                controller: _scrollController,
+                physics: const BouncingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
+                children: [
                 Padding(
                   padding: padding,
                   child: ContentArea(
@@ -310,6 +316,7 @@ class _ContactPageState extends State<ContactPage>
                 CustomSpacer(heightFactor: 0.15),
                 SimpleFooter(),
               ],
+              ),
             ),
           );
         });

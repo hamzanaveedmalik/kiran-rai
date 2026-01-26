@@ -5,6 +5,7 @@ import 'package:aerium/presentation/pages/widgets/page_header.dart';
 import 'package:aerium/presentation/widgets/custom_spacer.dart';
 import 'package:aerium/presentation/widgets/page_wrapper.dart';
 import 'package:aerium/presentation/widgets/project_item.dart';
+import 'package:aerium/presentation/widgets/keyboard_scroll_handler.dart';
 import 'package:aerium/values/values.dart';
 import 'package:flutter/material.dart';
 import 'package:responsive_builder/responsive_builder.dart';
@@ -20,6 +21,7 @@ class WorksPage extends StatefulWidget {
 class _WorksPageState extends State<WorksPage> with TickerProviderStateMixin {
   late AnimationController _controller;
   late AnimationController _headingTextController;
+  ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -39,6 +41,7 @@ class _WorksPageState extends State<WorksPage> with TickerProviderStateMixin {
   void dispose() {
     _controller.dispose();
     _headingTextController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -56,12 +59,15 @@ class _WorksPageState extends State<WorksPage> with TickerProviderStateMixin {
       onLoadingAnimationDone: () {
         _headingTextController.forward();
       },
-      child: ListView(
-        padding: EdgeInsets.zero,
-        physics: const BouncingScrollPhysics(
-          parent: AlwaysScrollableScrollPhysics(),
-        ),
-        children: [
+      child: KeyboardScrollHandler(
+        scrollController: _scrollController,
+        child: ListView(
+          padding: EdgeInsets.zero,
+          controller: _scrollController,
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
+          children: [
           PageHeader(
             headingText: StringConst.WORKS,
             headingTextController: _headingTextController,
@@ -95,6 +101,7 @@ class _WorksPageState extends State<WorksPage> with TickerProviderStateMixin {
           CustomSpacer(heightFactor: 0.1),
           AnimatedFooter(),
         ],
+        ),
       ),
     );
   }
