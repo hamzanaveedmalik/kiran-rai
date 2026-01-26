@@ -2,7 +2,7 @@ part of values;
 
 class DocumentPath {
   //Docs route
-  static const String docDir = "assets";
+  static const String docDir = "assets/assets";
 
   //Docs
   static const String CV = "$docDir/KR-Resume.pdf";
