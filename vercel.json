@@ -1,15 +1,7 @@
 {
-  "buildCommand": null,
-  "installCommand": null,
-  "framework": null,
+  "buildCommand": "",
   "outputDirectory": "build/web",
-  "github": {
-    "silent": true
-  },
   "routes": [
-    {
-      "handle": "filesystem"
-    },
     {
       "src": "/(.*)",
       "dest": "/index.html"

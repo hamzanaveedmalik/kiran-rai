@@ -1,6 +1,5 @@
-# Build output (but allow build/web for deployment)
-build/
-!build/web/
+# Build output - build/web is committed to git for deployment
+# build/ - removed since we need build/web
 .dart_tool/
 
 # Flutter/Dart related
